@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guru Family Mart - Fresh Groceries Delivered in Minutes</title>
+    
+    <!-- Meta SEO Tags -->
+    <meta name="description" content="Shop fresh groceries, spices, grains, flours, and cleaning essentials online at Guru Family Mart. Organic & farm-fresh produce delivered in minutes to your doorstep.">
+    <meta name="keywords" content="Guru Family Mart, Grocery Delivery, Fresh Vegetables, Rice, Ghee, Millets, Organic Dal, Blinkit, Zepto, BigBasket, Online Grocery Telugu">
+    <meta name="author" content="Guru Family Mart Inc.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Master Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Mock Push Notifications Container -->
+    <div id="push-notification-container" class="push-notification-container"></div>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="announcement-content">
+            <span class="announcement-text">🎉 Free Delivery on orders above ₹499!</span>
+            <span class="announcement-sub">Delivery in 10-15 Mins ⚡</span>
+        </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <!-- Left: Logo & Location -->
+            <div class="header-left">
+                <a href="#" class="logo" id="logo-home">
+                    <span class="logo-leaf">🌾</span>
+                    <span class="logo-text">Guru <span class="accent-text">Family Mart</span></span>
+                </a>
+                <div class="location-picker">
+                    <i data-lucide="map-pin"></i>
+                    <div class="location-details">
+                        <span class="location-title">Delivering in 10 Mins</span>
+                        <span class="location-address" id="current-location">Select delivery address...</span>
+                    </div>
+                    <i data-lucide="chevron-down" class="chevron-icon"></i>
+                </div>
+            </div>
+
+            <!-- Middle: Search Bar -->
+            <div class="header-search">
+                <div class="search-box">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input type="text" id="global-search" placeholder="Search for pure ghee, rice, organic dal, toor dal..." autocomplete="off">
+                    <button id="clear-search-btn" class="clear-search-btn hide"><i data-lucide="x"></i></button>
+                </div>
+                <!-- Search Suggestions Dropdown -->
+                <div id="search-suggestions" class="search-suggestions hide"></div>
+            </div>
+
+            <!-- Right: Actions -->
+            <div class="header-right">
+                <!-- Theme Toggle -->
+                <button class="icon-btn" id="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i data-lucide="moon" class="theme-icon-dark"></i>
+                    <i data-lucide="sun" class="theme-icon-light hide"></i>
+                </button>
+                
+                <!-- Wishlist Link -->
+                <button class="icon-btn text-btn" id="wishlist-trigger-btn" aria-label="Open Wishlist">
+                    <div class="icon-badge-container">
+                        <i data-lucide="heart"></i>
+                        <span class="badge" id="wishlist-badge">0</span>
+                    </div>
+                    <span class="btn-label hide-mobile">Wishlist</span>
+                </button>
+
+                <!-- Cart Button -->
+                <button class="cart-btn-trigger" id="cart-trigger-btn" aria-label="Open Shopping Cart">
+                    <div class="cart-icon-wrapper">
+                        <i data-lucide="shopping-bag"></i>
+                        <span class="badge active" id="cart-badge">0</span>
+                    </div>
+                    <div class="cart-btn-text hide-mobile">
+                        <span class="cart-title">My Cart</span>
+                        <span class="cart-value" id="cart-total-value">₹0.00</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace Layout -->
+    <div class="app-layout">
+        <!-- Sidebar Navigation (Desktop) -->
+        <aside class="sidebar-nav hide-mobile">
+            <h3 class="sidebar-title">Categories</h3>
+            <ul class="sidebar-menu" id="desktop-category-list">
+                <!-- Dynamically populated categories -->
+            </ul>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Hero Banner Slider -->
+            <section class="hero-section">
+                <div class="hero-banner-container">
+                    <img src="assets/hero_banner.png" alt="Fresh Farm Groceries" class="hero-image">
+                    <div class="hero-overlay"></div>
+                    <div class="hero-content">
+                        <span class="hero-badge">🌾 100% Organic & Direct from Farms</span>
+                        <h1 class="hero-headline">Fresh groceries,<br>delivered.</h1>
+                        <p class="hero-subheadline">Direct from farms to your doorstep in minutes. Quality you can trust.</p>
+                        <a href="#catalog" class="hero-cta-btn">Shop Fresh Now <i data-lucide="arrow-right"></i></a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Feature Highlights Grid -->
+            <section class="features-section">
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon bg-light-green"><i data-lucide="truck"></i></div>
+                        <div class="feature-info">
+                            <h4>10 Min Delivery</h4>
+                            <p>Superfast delivery to your door</p>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon bg-light-blue"><i data-lucide="shield-check"></i></div>
+                        <div class="feature-info">
+                            <h4>100% Authentic</h4>
+                            <p>Direct from verified brands</p>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon bg-light-orange"><i data-lucide="sprout"></i></div>
+                        <div class="feature-info">
+                            <h4>Farm Fresh</h4>
+                            <p>Naturally grown, chemical free</p>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon bg-light-purple"><i data-lucide="coins"></i></div>
+                        <div class="feature-info">
+                            <h4>Best Price Guarantee</h4>
+                            <p>Lowest prices in market always</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Category Pills (Mobile & Tablet) -->
+            <section class="categories-scroll-section show-mobile">
+                <div class="section-header">
+                    <h3>Categories</h3>
+                </div>
+                <div class="categories-pills-container" id="mobile-category-list">
+                    <!-- Dynamically populated category pills -->
+                </div>
+            </section>
+
+            <!-- Best Sellers Carousel -->
+            <section class="carousel-section">
+                <div class="section-header">
+                    <div class="header-title-wrapper">
+                        <span class="header-icon">🔥</span>
+                        <h3>Best Sellers</h3>
+                    </div>
+                    <div class="carousel-controls">
+                        <button class="carousel-control-btn prev" id="bestseller-prev" aria-label="Previous"><i data-lucide="chevron-left"></i></button>
+                        <button class="carousel-control-btn next" id="bestseller-next" aria-label="Next"><i data-lucide="chevron-right"></i></button>
+                    </div>
+                </div>
+                <div class="carousel-viewport">
+                    <div class="carousel-track" id="bestseller-track">
+                        <!-- Dynamically populated bestseller cards -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Product Catalog (Dynamic Grid) -->
+            <section class="catalog-section" id="catalog">
+                <div class="section-header flex-header">
+                    <div class="header-title-wrapper">
+                        <span class="header-icon" id="catalog-icon">🛒</span>
+                        <h3 id="current-category-title">All Products</h3>
+                    </div>
+                    <!-- Sorting & Filter Controls -->
+                    <div class="catalog-filters">
+                        <div class="filter-wrapper">
+                            <label for="sort-select" class="sr-only">Sort by</label>
+                            <select id="sort-select" class="filter-select">
+                                <option value="default">Relevance</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="discount">Biggest Discount</option>
+                                <option value="rating">Top Rated</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <!-- Search Result Info -->
+                <div id="search-result-info" class="search-result-info hide">
+                    <span>Showing results for "<strong id="search-query-text"></strong>"</span>
+                    <button id="clear-search-pill" class="clear-pill">Clear <i data-lucide="x"></i></button>
+                </div>
+                
+                <div class="product-grid" id="product-grid">
+                    <!-- Dynamically populated product cards -->
+                </div>
+            </section>
+
+            <!-- Daily Essentials Section -->
+            <section class="essentials-section">
+                <div class="section-header">
+                    <div class="header-title-wrapper">
+                        <span class="header-icon">🧼</span>
+                        <h3>Daily Essentials</h3>
+                    </div>
+                </div>
+                <div class="product-grid-sm" id="daily-essentials-grid">
+                    <!-- Populated via script (Cleaning, Personal Care, Laundry) -->
+                </div>
+            </section>
+
+            <!-- Farmer Spotlight Section -->
+            <section class="farmer-spotlight-section">
+                <div class="farmer-card">
+                    <div class="farmer-image-wrapper">
+                        <img src="assets/farmer_ramayya.png" alt="Farmer Ramayya in Telangana Rice Paddy Field" class="farmer-image">
+                        <span class="farmer-location-tag"><i data-lucide="map-pin"></i> Telangana</span>
+                    </div>
+                    <div class="farmer-info">
+                        <div class="farmer-badge">🌱 Farmer Spotlight</div>
+                        <h2>Meet Ramayya from Telangana</h2>
+                        <blockquote>
+                            "We grow our rice without harmful chemicals. When you buy from Guru Family Mart, you are directly supporting our family and getting the purest grains for yours."
+                        </blockquote>
+                        <div class="farmer-signature">
+                            <strong>- Ramayya</strong>
+                            <span>Grain and Rice Cultivator</span>
+                        </div>
+                        <div class="farmer-stats">
+                            <div class="stat-item">
+                                <span class="stat-val">100%</span>
+                                <span class="stat-lbl">Chemical Free</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-val">Direct</span>
+                                <span class="stat-lbl">Fair Trade Pay</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Popular Brands -->
+            <section class="brands-section">
+                <div class="section-header">
+                    <h3>Popular Brands</h3>
+                </div>
+                <div class="brands-row">
+                    <div class="brand-logo-card">
+                        <span class="brand-name font-aashirvaad">Aashirvaad</span>
+                    </div>
+                    <div class="brand-logo-card">
+                        <span class="brand-name font-freedom">Freedom Oils</span>
+                    </div>
+                    <div class="brand-logo-card">
+                        <span class="brand-name font-vijaya">Vijaya Ghee</span>
+                    </div>
+                    <div class="brand-logo-card">
+                        <span class="brand-name font-surf">Surf Excel</span>
+                    </div>
+                    <div class="brand-logo-card">
+                        <span class="brand-name font-harpic">Harpic</span>
+                    </div>
+                    <div class="brand-logo-card">
+                        <span class="brand-name font-lizol">Lizol</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials Section -->
+            <section class="testimonials-section">
+                <div class="section-header text-center">
+                    <h3>What Our Customers Say</h3>
+                    <p class="subtitle">Trusted by thousands of families for premium farm fresh groceries</p>
+                </div>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">
+                            <i data-lucide="star" class="fill-star"></i>
+                            <i data-lucide="star" class="fill-star"></i>
+                            <i data-lucide="star" class="fill-star"></i>
+                            <i data-lucide="star" class="fill-star"></i>
+                            <i data-lucide="star" class="fill-star"></i>
+                        </div>
+                        <p class="testimonial-text">"The pure Vijaya Ghee tastes exactly like home-made ghee my grandmother used to make. Delivery was at my door in just 9 minutes!"</p>
+                        <div class="testimonial-user">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&q=80" alt="Harini K." class="user-avatar">
+                            <div class="user-info">
+                                <h5>Harini K.</h5>
+                                <span>Hyderabad</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">
+                            <i data-lucide="star" class="fill-star"></i>
+                            <i data-lucide="star" class="fill-star"></i>
+                            <i data-lucide="star" class="fill-star"></i>
+                            <i data-lucide="star" class="fill-star"></i>
+                            <i data-lucide="star" class="fill-star"></i>
+                        </div>
+                        <p class="testimonial-text">"Supporting local farmers like Ramayya while getting pure chemical-free rice is a win-win. Impressed with the packaging and speed."</p>
+                        <div class="testimonial-user">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&q=80" alt="Srinivas M." class="user-avatar">
+                            <div class="user-info">
+                                <h5>Srinivas M.</h5>
+                                <span>Secunderabad</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">
+                            <i data-lucide="star" class="fill-star"></i>
+                            <i data-lucide="star" class="fill-star"></i>
+                            <i data-lucide="star" class="fill-star"></i>
+                            <i data-lucide="star" class="fill-star"></i>
+                            <i data-lucide="star" class="fill-star"></i>
+                        </div>
+                        <p class="testimonial-text">"Their selection of millets and flours is fantastic. Clean grains, no debris, and very high quality. Highly recommended online grocery app!"</p>
+                        <div class="testimonial-user">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&q=80" alt="Lavanya P." class="user-avatar">
+                            <div class="user-info">
+                                <h5>Lavanya P.</h5>
+                                <span>Vizag</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Slide-Out Shopping Cart Sidebar -->
+    <div id="cart-sidebar" class="sidebar-panel">
+        <div class="panel-overlay" id="cart-overlay"></div>
+        <div class="panel-content">
+            <div class="panel-header">
+                <h3>Shopping Cart (<span id="cart-count">0</span> items)</h3>
+                <button class="close-panel-btn" id="close-cart-btn" aria-label="Close Cart"><i data-lucide="x"></i></button>
+            </div>
+            
+            <div class="panel-body">
+                <!-- Free Shipping Progress Tracker -->
+                <div class="delivery-progress-card">
+                    <div class="progress-info">
+                        <span id="delivery-progress-text">Add ₹499 more for free delivery</span>
+                        <strong id="delivery-progress-percent">₹0/₹499</strong>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="delivery-progress-fill"></div>
+                    </div>
+                </div>
+
+                <!-- Empty Cart State -->
+                <div id="empty-cart-state" class="empty-state">
+                    <div class="empty-icon"><i data-lucide="shopping-cart"></i></div>
+                    <h4>Your Cart is Empty</h4>
+                    <p>Add fresh items from our store to get started</p>
+                    <button class="shop-now-btn" id="cart-shop-now">Shop Now</button>
+                </div>
+
+                <!-- Cart Items Container -->
+                <div id="cart-items" class="cart-items-container">
+                    <!-- Populated via script -->
+                </div>
+            </div>
+
+            <!-- Cart Footer (Price calculation, promo codes, checkout action) -->
+            <div class="panel-footer hide" id="cart-summary-footer">
+                <!-- Promo Coupon Area -->
+                <div class="coupon-section">
+                    <div class="coupon-input-wrapper">
+                        <i data-lucide="tag" class="coupon-icon"></i>
+                        <input type="text" id="coupon-code" placeholder="Enter coupon code (e.g. VILLAGE10)" style="text-transform: uppercase;">
+                        <button id="apply-coupon-btn">Apply</button>
+                    </div>
+                    <div id="coupon-message" class="coupon-message"></div>
+                </div>
+
+                <!-- Detailed Bill -->
+                <div class="bill-details">
+                    <div class="bill-row">
+                        <span>Items Subtotal</span>
+                        <span id="bill-subtotal">₹0.00</span>
+                    </div>
+                    <div class="bill-row coupon-row hide" id="bill-coupon-discount-row">
+                        <span>Coupon Discount (<strong id="applied-coupon-name">NONE</strong>)</span>
+                        <span class="discount-text" id="bill-discount">-₹0.00</span>
+                    </div>
+                    <div class="bill-row">
+                        <span>Delivery Charge <span class="info-tooltip" title="Free delivery for orders above ₹499"><i data-lucide="info" class="inline-icon"></i></span></span>
+                        <span id="bill-delivery">₹40.00</span>
+                    </div>
+                    <hr class="bill-divider">
+                    <div class="bill-row total-row">
+                        <span>Grand Total</span>
+                        <strong id="bill-grand-total">₹0.00</strong>
+                    </div>
+                    <div class="savings-banner" id="bill-savings-banner">
+                        🎉 You will save ₹0.00 on this order!
+                    </div>
+                </div>
+
+                <!-- Checkout Trigger Button -->
+                <button class="checkout-btn" id="proceed-checkout-btn">
+                    <span>Proceed to Checkout</span>
+                    <i data-lucide="arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide-Out Wishlist Sidebar -->
+    <div id="wishlist-sidebar" class="sidebar-panel">
+        <div class="panel-overlay" id="wishlist-overlay"></div>
+        <div class="panel-content">
+            <div class="panel-header">
+                <h3>My Wishlist (<span id="wishlist-count">0</span>)</h3>
+                <button class="close-panel-btn" id="close-wishlist-btn" aria-label="Close Wishlist"><i data-lucide="x"></i></button>
+            </div>
+            <div class="panel-body">
+                <!-- Empty Wishlist State -->
+                <div id="empty-wishlist-state" class="empty-state">
+                    <div class="empty-icon"><i data-lucide="heart"></i></div>
+                    <h4>Your Wishlist is Empty</h4>
+                    <p>Save items you want to buy later by tapping the heart icon</p>
+                </div>
+                <div id="wishlist-items" class="wishlist-items-container">
+                    <!-- Dynamic -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal Overlay -->
+    <div id="product-detail-modal" class="modal-overlay">
+        <div class="modal-card">
+            <button class="close-modal-btn" id="close-modal-btn" aria-label="Close details"><i data-lucide="x"></i></button>
+            <div class="modal-body" id="product-modal-body">
+                <!-- Populated dynamically via script -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Window View -->
+    <div id="checkout-view" class="checkout-view hide">
+        <div class="checkout-container">
+            <!-- Left Side: Forms -->
+            <div class="checkout-form-section">
+                <!-- Back Button -->
+                <button class="back-link-btn" id="checkout-back-btn"><i data-lucide="arrow-left"></i> Back to Cart</button>
+                
+                <h2 class="checkout-header">Delivery & Payment</h2>
+                
+                <!-- Section 1: Address Details -->
+                <div class="checkout-card active">
+                    <div class="card-title">
+                        <span class="step-num">1</span>
+                        <h3>Delivery Address</h3>
+                    </div>
+                    <form id="address-form" class="checkout-form">
+                        <div class="form-row two-col">
+                            <div class="form-group">
+                                <label for="addr-name">Full Name *</label>
+                                <input type="text" id="addr-name" required placeholder="Enter your full name">
+                            </div>
+                            <div class="form-group">
+                                <label for="addr-phone">Mobile Number *</label>
+                                <input type="tel" id="addr-phone" required pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="addr-flat">Flat, House No., Building *</label>
+                            <input type="text" id="addr-flat" required placeholder="Flat / House no, Building name">
+                        </div>
+                        <div class="form-group">
+                            <label for="addr-street">Street Address, Colony *</label>
+                            <input type="text" id="addr-street" required placeholder="Street, Sector, Area or Village">
+                        </div>
+                        <div class="form-row two-col">
+                            <div class="form-group">
+                                <label for="addr-landmark">Landmark (Optional)</label>
+                                <input type="text" id="addr-landmark" placeholder="e.g. Near Temple, School">
+                            </div>
+                            <div class="form-group">
+                                <label for="addr-pincode">Pincode *</label>
+                                <input type="text" id="addr-pincode" required pattern="[1-9][0-9]{5}" placeholder="6-digit pincode">
+                            </div>
+                        </div>
+                        <button type="button" class="btn-save-address" id="save-address-btn">Deliver to this Address</button>
+                    </form>
+                    
+                    <div id="saved-address-summary" class="saved-address-summary hide">
+                        <div class="addr-summary-details">
+                            <strong id="summary-name">Harini K.</strong> (<span id="summary-phone">9876543210</span>)
+                            <p id="summary-text">Flat 402, Green Meadows, Gachibowli, Hyderabad, 500032</p>
+                        </div>
+                        <button class="edit-addr-btn" id="edit-address-btn">Change</button>
+                    </div>
+                </div>
+
+                <!-- Section 2: Payment Options -->
+                <div class="checkout-card disabled" id="payment-card-container">
+                    <div class="card-title">
+                        <span class="step-num">2</span>
+                        <h3>Payment Method</h3>
+                    </div>
+                    
+                    <div id="payment-options" class="payment-options hide">
+                        <!-- UPI -->
+                        <div class="payment-option-row">
+                            <input type="radio" name="payment-method" id="pay-upi" value="UPI" checked>
+                            <label for="pay-upi" class="payment-lbl">
+                                <span class="pay-icon-name"><i data-lucide="smartphone"></i> UPI (PhonePe, Google Pay, Paytm)</span>
+                                <span class="pay-tag green-tag">Instant Discount ₹10</span>
+                            </label>
+                        </div>
+                        <!-- UPI QR/Intent expansion details -->
+                        <div class="payment-details-panel active" id="upi-details">
+                            <p>Pay instantly using any UPI app on your phone.</p>
+                            <div class="upi-input-group">
+                                <input type="text" id="upi-id" placeholder="enter-vpa@okhdfcbank" value="guru.familymart@upi" readonly>
+                                <span class="vpa-verified">✓ Verified Merchant</span>
+                            </div>
+                            <div class="upi-qr-mock">
+                                <i data-lucide="qr-code" class="qr-svg"></i>
+                                <span>Scan QR code to pay using BHIM app</span>
+                            </div>
+                        </div>
+
+                        <!-- Card -->
+                        <div class="payment-option-row">
+                            <input type="radio" name="payment-method" id="pay-card" value="Card">
+                            <label for="pay-card" class="payment-lbl">
+                                <span class="pay-icon-name"><i data-lucide="credit-card"></i> Credit / Debit Card</span>
+                            </label>
+                        </div>
+                        <!-- Card details expansion -->
+                        <div class="payment-details-panel hide" id="card-details">
+                            <div class="form-group">
+                                <label for="card-num">Card Number</label>
+                                <input type="text" id="card-num" placeholder="4111 2222 3333 4444" maxlength="19">
+                            </div>
+                            <div class="form-row two-col">
+                                <div class="form-group">
+                                    <label for="card-expiry">Expiry Date</label>
+                                    <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5">
+                                </div>
+                                <div class="form-group">
+                                    <label for="card-cvv">CVV</label>
+                                    <input type="password" id="card-cvv" placeholder="***" maxlength="3">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- COD -->
+                        <div class="payment-option-row">
+                            <input type="radio" name="payment-method" id="pay-cod" value="COD">
+                            <label for="pay-cod" class="payment-lbl">
+                                <span class="pay-icon-name"><i data-lucide="banknote"></i> Cash on Delivery (COD)</span>
+                            </label>
+                        </div>
+                        <div class="payment-details-panel hide" id="cod-details">
+                            <p>Pay cash or scan QR code at your doorstep upon delivery.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Order Summary -->
+            <div class="checkout-summary-section">
+                <h3 class="summary-title">Order Summary</h3>
+                <div class="summary-items" id="checkout-summary-items">
+                    <!-- Populated by script -->
+                </div>
+                
+                <div class="checkout-bill-card">
+                    <div class="bill-row">
+                        <span>Items Subtotal</span>
+                        <span id="checkout-subtotal">₹0.00</span>
+                    </div>
+                    <div class="bill-row coupon-row hide" id="checkout-coupon-discount-row">
+                        <span>Coupon Discount</span>
+                        <span class="discount-text" id="checkout-discount">-₹0.00</span>
+                    </div>
+                    <div class="bill-row">
+                        <span>Delivery Charge</span>
+                        <span id="checkout-delivery">₹40.00</span>
+                    </div>
+                    <hr class="bill-divider">
+                    <div class="bill-row total-row">
+                        <span>Amount Payable</span>
+                        <strong id="checkout-payable-amount">₹0.00</strong>
+                    </div>
+                    <div class="savings-banner" id="checkout-savings-banner">
+                        Total savings on this order: ₹0.00
+                    </div>
+                </div>
+
+                <button class="place-order-btn disabled" id="place-order-btn" disabled>
+                    <span>Place Order (Pay ₹0.00)</span>
+                    <i data-lucide="check-circle-2"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Success & Tracking Page -->
+    <div id="tracking-view" class="tracking-view hide">
+        <div class="tracking-container">
+            <div class="success-header">
+                <div class="success-icon-badge">✓</div>
+                <h2>Order Placed Successfully!</h2>
+                <p>Your fresh groceries will be delivered shortly.</p>
+                <div class="order-id-tag">Order ID: <span id="tracking-order-id">VM-98471-294</span></div>
+            </div>
+
+            <!-- Estimated Delivery Time Card -->
+            <div class="delivery-time-card">
+                <div class="time-left">
+                    <span class="time-label">Arriving in</span>
+                    <span class="time-clock" id="tracking-eta">12 Minutes</span>
+                </div>
+                <div class="time-status-bar">
+                    <span class="status-live-pulse"></span> Live Tracking
+                </div>
+            </div>
+
+            <!-- Visual Progress Stepper -->
+            <div class="tracking-stepper">
+                <!-- Step 1 -->
+                <div class="step-node completed" id="step-placed">
+                    <div class="step-icon"><i data-lucide="check"></i></div>
+                    <div class="step-info">
+                        <h4>Order Placed</h4>
+                        <p class="step-time" id="time-placed">14:51</p>
+                        <p class="step-desc">We have received your order.</p>
+                    </div>
+                </div>
+                <!-- Step 2 -->
+                <div class="step-node active" id="step-packed">
+                    <div class="step-icon"><i data-lucide="package"></i></div>
+                    <div class="step-info">
+                        <h4>Packed & Prepared</h4>
+                        <p class="step-time" id="time-packed">In progress...</p>
+                        <p class="step-desc">Fresh items are handpicked and packed hygienically.</p>
+                    </div>
+                </div>
+                <!-- Step 3 -->
+                <div class="step-node" id="step-delivery">
+                    <div class="step-icon"><i data-lucide="bike"></i></div>
+                    <div class="step-info">
+                        <h4>Out for Delivery</h4>
+                        <p class="step-time" id="time-delivery">Pending</p>
+                        <p class="step-desc">Rider Ramu is carrying your items in insulated bag.</p>
+                    </div>
+                </div>
+                <!-- Step 4 -->
+                <div class="step-node" id="step-delivered">
+                    <div class="step-icon"><i data-lucide="home"></i></div>
+                    <div class="step-info">
+                        <h4>Delivered</h4>
+                        <p class="step-time" id="time-delivered-final">Pending</p>
+                        <p class="step-desc">Enjoy your fresh farm groceries!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Items Ordered Details -->
+            <div class="tracking-summary-card">
+                <h3>Items in this Order</h3>
+                <div class="tracking-items" id="tracking-items-list">
+                    <!-- Populated via script -->
+                </div>
+                <hr>
+                <div class="tracking-bill-row">
+                    <span>Delivered To:</span>
+                    <strong id="tracking-delivery-address">Flat 402, Gachibowli, Hyderabad</strong>
+                </div>
+                <div class="tracking-bill-row">
+                    <span>Payment Method:</span>
+                    <strong id="tracking-payment-method">UPI</strong>
+                </div>
+                <div class="tracking-bill-row">
+                    <span>Paid Amount:</span>
+                    <strong id="tracking-total-amount">₹499.00</strong>
+                </div>
+            </div>
+
+            <button class="back-home-btn" id="tracking-back-home">Continue Shopping <i data-lucide="arrow-right"></i></button>
+        </div>
+    </div>
+
+    <!-- Floating Action Buttons -->
+    <a href="https://wa.me/919876543210?text=Hi%20Guru%20Family%20Mart,%20I%20need%20help%20with%20my%20groceries" target="_blank" class="whatsapp-support" aria-label="Chat on WhatsApp">
+        <svg viewBox="0 0 24 24" class="whatsapp-svg" fill="currentColor">
+            <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984a9.96 9.96 0 001.333 4.993L2 22l5.233-1.371a9.945 9.945 0 004.777 1.218h.004c5.505 0 9.989-4.478 9.99-9.984a9.948 9.948 0 00-2.927-7.064A9.954 9.954 0 0012.012 2zm5.794 14.411c-.253.712-1.472 1.307-2.015 1.386-.49.072-.962.272-3.111-.579-2.754-1.09-4.526-3.876-4.663-4.059-.137-.182-1.114-1.48-1.114-2.822 0-1.343.702-2.003.953-2.273.251-.27.553-.338.738-.338.184 0 .368.002.528.01.166.008.389-.063.608.468.225.545.767 1.868.835 2.003.067.135.112.293.023.473-.09.18-.135.293-.27.45-.135.158-.284.351-.406.473-.136.135-.278.283-.12.553.158.27.702 1.155 1.503 1.868.1.09.2.176.3.262.802.69 1.48.905 1.691 1.012.211.107.338.09.465-.056.126-.146.54-.63.686-.844.147-.214.293-.18.495-.102.203.079 1.282.605 1.507.717.225.112.376.168.432.264.056.096.056.556-.197 1.268z"></path>
+        </svg>
+        <span class="whatsapp-label">Support</span>
+    </a>
+
+    <!-- Mobile Sticky Floating Cart Button (shows only when products added) -->
+    <div class="mobile-floating-cart hide" id="mobile-floating-cart">
+        <button class="mobile-cart-content" id="mobile-cart-trigger">
+            <div class="cart-details">
+                <span class="items-count" id="mobile-cart-items-lbl">3 Items</span>
+                <span class="items-price" id="mobile-cart-price-lbl">₹345.00</span>
+            </div>
+            <div class="view-cart-link">
+                <span>View Cart</span>
+                <i data-lucide="chevron-right"></i>
+            </div>
+        </button>
+    </div>
+
+    <!-- Bottom Navigation Bar (Mobile) -->
+    <nav class="bottom-nav show-mobile">
+        <button class="nav-item active" id="nav-home">
+            <i data-lucide="home"></i>
+            <span>Home</span>
+        </button>
+        <button class="nav-item" id="nav-categories-toggle">
+            <i data-lucide="grid"></i>
+            <span>Categories</span>
+        </button>
+        <button class="nav-item" id="nav-cart-toggle">
+            <div class="nav-icon-badge">
+                <i data-lucide="shopping-cart"></i>
+                <span class="badge" id="mobile-nav-cart-badge">0</span>
+            </div>
+            <span>Cart</span>
+        </button>
+        <button class="nav-item" id="nav-profile-toggle">
+            <i data-lucide="user"></i>
+            <span>Profile</span>
+        </button>
+    </nav>
+
+    <!-- Mobile Categories Slide Panel -->
+    <div id="mobile-categories-panel" class="sidebar-panel">
+        <div class="panel-overlay" id="mobile-categories-overlay"></div>
+        <div class="panel-content">
+            <div class="panel-header">
+                <h3>All Categories</h3>
+                <button class="close-panel-btn" id="close-mobile-categories-btn"><i data-lucide="x"></i></button>
+            </div>
+            <div class="panel-body">
+                <div class="mobile-categories-grid" id="mobile-panel-categories-grid">
+                    <!-- Populated via script -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Slide Panel (Mock Profile) -->
+    <div id="profile-panel" class="sidebar-panel">
+        <div class="panel-overlay" id="profile-overlay"></div>
+        <div class="panel-content">
+            <div class="panel-header">
+                <h3>My Profile</h3>
+                <button class="close-panel-btn" id="close-profile-btn"><i data-lucide="x"></i></button>
+            </div>
+            <div class="panel-body">
+                <div class="profile-header-card">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&h=120&fit=crop&q=80" alt="Harini K." class="profile-avatar">
+                    <div class="profile-meta">
+                        <h4>Harini K.</h4>
+                        <span>+91 98765 43210</span>
+                        <span class="member-tag">Premium Member</span>
+                    </div>
+                </div>
+
+                <div class="profile-menu-section">
+                    <button class="profile-menu-item" id="profile-orders-btn">
+                        <i data-lucide="shopping-bag" class="menu-icon"></i>
+                        <div class="menu-text">
+                            <h4>My Orders</h4>
+                            <p>View past orders and tracking status</p>
+                        </div>
+                        <i data-lucide="chevron-right" class="chevron-icon"></i>
+                    </button>
+                    
+                    <button class="profile-menu-item" id="profile-addresses-btn">
+                        <i data-lucide="map-pin" class="menu-icon"></i>
+                        <div class="menu-text">
+                            <h4>Manage Addresses</h4>
+                            <p>Save and edit your delivery locations</p>
+                        </div>
+                        <i data-lucide="chevron-right" class="chevron-icon"></i>
+                    </button>
+
+                    <button class="profile-menu-item" id="profile-wishlist-btn">
+                        <i data-lucide="heart" class="menu-icon"></i>
+                        <div class="menu-text">
+                            <h4>My Wishlist</h4>
+                            <p>View your saved premium items</p>
+                        </div>
+                        <i data-lucide="chevron-right" class="chevron-icon"></i>
+                    </button>
+
+                    <div class="profile-menu-item logout-item">
+                        <i data-lucide="log-out" class="menu-icon text-red"></i>
+                        <div class="menu-text">
+                            <h4 class="text-red">Log Out</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-app-version">
+                    Guru Family Mart App v2.4.0 (Powered by Farmers)
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Master Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>
